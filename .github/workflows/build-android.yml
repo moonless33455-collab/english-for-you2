@@ -31,6 +31,14 @@ jobs:
         with:
           channel: stable
 
+      - name: Generate Android and iOS project files
+        working-directory: app
+        run: flutter create --platforms=android,ios --project-name english_for_you .
+
+      - name: Get dependencies
+        working-directory: app
+        run: flutter pub get
+
       - name: Get dependencies
         working-directory: app
         run: flutter pub get
